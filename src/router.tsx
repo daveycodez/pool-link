@@ -15,9 +15,22 @@ export function getRouter() {
 	// Safari's swipe-back preview is drawn from, so in the home-screen app the
 	// gesture peeled back onto a blank or mis-scrolled frame. The router's own
 	// restore runs after paint and does not depend on manual mode, so both can
-	// run. Upstream removes the assignment in TanStack/router#8347; until that
-	// ships, put the browser default back once the router has taken it away.
-	if (!router.isServer) history.scrollRestoration = "auto";
+	// run. TanStack/router#8347 would have removed the assignment upstream but was
+	// closed unmerged, so put the browser default back once the router has taken
+	// it away.
+	//
+	// It takes it away twice: once here, and again on `pageshow` when the page
+	// comes back from the back/forward cache, as when somebody swipes out of the
+	// app's history and back in. Listeners run in the order they were added and
+	// the router's went on while it was being built, so this one has the last
+	// word.
+	if (!router.isServer) {
+		const restoreNatively = () => {
+			history.scrollRestoration = "auto";
+		};
+		restoreNatively();
+		addEventListener("pageshow", restoreNatively);
+	}
 
 	return router;
 }
