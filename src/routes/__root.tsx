@@ -35,7 +35,7 @@ const base = import.meta.env.BASE_URL;
  * embedded, and nothing may be sent anywhere but the hosts named below.
  *
  * Production only. Vite's dev server needs eval and a websocket for HMR, and a
- * policy that forbade them would make `bun run dev` useless.
+ * policy that forbade them would make `pnpm dev` useless.
  */
 const CSP = [
 	"default-src 'self'",

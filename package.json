@@ -2,6 +2,7 @@
 	"name": "pool-link",
 	"private": true,
 	"type": "module",
+	"packageManager": "pnpm@12.30.1",
 	"imports": {
 		"#/*": "./src/*"
 	},
@@ -45,13 +46,5 @@
 		"sharp": "0.35.4",
 		"typescript": "7.0.2",
 		"vite": "8.4.6"
-	},
-	"pnpm": {
-		"onlyBuiltDependencies": [
-			"esbuild",
-			"lightningcss",
-			"sharp",
-			"workerd"
-		]
 	}
 }

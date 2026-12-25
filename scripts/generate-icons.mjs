@@ -6,7 +6,7 @@
  * and on the plated icons lit from behind so it reads as the "live channel"
  * the UI is built around.
  *
- * Run `bun run icons` after changing anything here.
+ * Run `pnpm icons` after changing anything here.
  */
 import { mkdir, writeFile } from "node:fs/promises";
 import sharp from "sharp";

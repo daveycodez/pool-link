@@ -14,14 +14,14 @@ lives in the browser's own storage, on your device only.
 
 ## Run it locally
 
-Install [Bun](https://bun.sh), then:
+Install [Node.js](https://nodejs.org) 22.12 or newer and [pnpm](https://pnpm.io), then:
 
 ```bash
 git clone https://github.com/daveycodez/pool-link.git
 ```
 
 ```bash
-cd pool-link && bun install && bun run dev
+cd pool-link && pnpm install && pnpm dev
 ```
 
 The dev server binds to every interface, so it prints a **Network** URL
@@ -39,11 +39,11 @@ there — including "Add to Home Screen", which installs it like a native app.
 
 | Command | What it does |
 | --- | --- |
-| `bun run dev` | Dev server on port 3000, reachable across your LAN |
-| `bun run build` | Static build into `dist/client` |
-| `bun run preview` | Serve the build locally |
-| `bun run check` | Biome lint + format check |
-| `bun run icons` | Regenerate app icons from `public/icon-*.svg` |
+| `pnpm dev` | Dev server on port 3000, reachable across your LAN |
+| `pnpm build` | Static build into `dist/client` |
+| `pnpm preview` | Serve the build locally |
+| `pnpm check` | Biome lint + format check |
+| `pnpm icons` | Regenerate app icons from `public/icon-*.svg` |
 
 ## Deploying
 
