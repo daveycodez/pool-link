@@ -14,10 +14,10 @@ export function getRouter() {
 	// that switches off the browser's own pre-paint restore — which is what
 	// Safari's swipe-back preview is drawn from, so in the home-screen app the
 	// gesture peeled back onto a blank or mis-scrolled frame. The router's own
-	// restore runs after paint and does not depend on manual mode, so both can
-	// run. TanStack/router#8347 would have removed the assignment upstream but was
-	// closed unmerged, so put the browser default back once the router has taken
-	// it away.
+	// restore runs once the route has rendered and does not depend on manual mode,
+	// so both can run. TanStack/router#8347 would have removed the assignment
+	// upstream but was closed unmerged, so put the browser default back once the
+	// router has taken it away.
 	//
 	// It takes it away twice: once here, and again on `pageshow` when the page
 	// comes back from the back/forward cache, as when somebody swipes out of the
