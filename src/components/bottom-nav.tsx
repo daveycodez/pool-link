@@ -52,16 +52,16 @@ export function BottomNav({ serial }: { serial: string }) {
 					navigate({ to: String(key), params: { serial } })
 				}
 			>
-				{/* The pill is `bg-default`, a few points of lightness off the page,
-				    so it needs an edge of its own — but a different one per theme.
-				    Light takes the shadow: `--surface-shadow` is already defined as
-				    no shadow in dark, so it needs no variant to stay out of the way.
-				    Dark takes a rim instead, which is what reads on a near-black
-				    background where a shadow cannot. It has to be `--segment`, the
-				    indicator's own fill: plain `--border` sits within a point of the
-				    pill and vanishes, and the secondary and tertiary borders — the
-				    two that are defined as a `color-mix` rather than a literal
-				    colour — do not render at all on iOS. */}
+				{/* The pill is `--fill`, a few points of lightness off the page, so it
+				    needs an edge of its own — but a different one per theme. Light
+				    takes the shadow. Dark takes a rim instead, which is what reads on
+				    a near-black background where a shadow cannot, and drops the
+				    shadow, whose own hairline would draw a second edge around it. The
+				    rim has to be `--segment`, the indicator's own fill: plain
+				    `--border` sits within a point of the pill and vanishes, and the
+				    secondary and tertiary borders — the two that are defined as a
+				    `color-mix` rather than a literal colour — do not render at all on
+				    iOS. */}
 				{/* The radius is stated only below `sm`, where the bar is taller than
 				    the stylesheet expects. `--radius * 2.5` is a fixed length tuned for
 				    a one-line bar, and against a stacked one it stops reaching the
@@ -71,7 +71,7 @@ export function BottomNav({ serial }: { serial: string }) {
 				    outer and inner radii consistent as the container's own padding
 				    requires. Above `sm` the stylesheet's value is already right and is
 				    left alone. */}
-				<Tabs.ListContainer className="shadow-surface max-sm:rounded-full dark:border dark:border-segment">
+				<Tabs.ListContainer className="shadow-surface max-sm:rounded-full dark:border dark:border-segment dark:shadow-none">
 					<Tabs.List aria-label="Sections">
 						{TABS.map(({ to, label, Icon }) => (
 							// Stacked under the icon on a phone, beside it from `sm` up —
