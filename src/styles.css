@@ -74,6 +74,14 @@ body {
 	--surface-secondary: oklch(95.24% 0.0135 224.65);
 	--surface-tertiary: oklch(93.73% 0.0135 224.65);
 	--default: oklch(94.00% 0.009 224.65);
+	/*
+	 * Tab tracks and secondary fields, held to the theme's own neutral. HeroUI's
+	 * default is a translucent tint of the foreground, and the bottom nav is a
+	 * tab track floating over the page: the cards would show through it. Stated
+	 * once, for both themes, because each resolves its own `--default`.
+	 */
+	--fill: var(--default);
+	--fill-hover: var(--default-hover);
 	--accent: color-mix(
 		in oklab,
 		var(--color-cyan-600, #0092b8) 50%,

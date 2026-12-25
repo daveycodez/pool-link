@@ -37,13 +37,13 @@ there — including "Add to Home Screen", which installs it like a native app.
 
 ## Scripts
 
-| Command | What it does |
-| --- | --- |
-| `pnpm dev` | Dev server on port 3000, reachable across your LAN |
-| `pnpm build` | Static build into `dist/client` |
-| `pnpm preview` | Serve the build locally |
-| `pnpm check` | Biome lint + format check |
-| `pnpm icons` | Regenerate app icons from `public/icon-*.svg` |
+| Command        | What it does                                       |
+| -------------- | -------------------------------------------------- |
+| `pnpm dev`     | Dev server on port 3000, reachable across your LAN |
+| `pnpm build`   | Static build into `dist/client`                    |
+| `pnpm preview` | Serve the build locally                            |
+| `pnpm check`   | Biome lint + format check                          |
+| `pnpm icons`   | Regenerate app icons from `public/icon-*.svg`      |
 
 ## Deploying
 
