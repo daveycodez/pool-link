@@ -151,10 +151,14 @@ export const LIGHT_SUBTYPES: Record<number, string> = {
 };
 
 /**
- * iAquaLink Color Lights effects (flz/iaqualink-py `ICL_EFFECTS`). A different
- * table from WaterColors above, not a superset: Ruby Red sits at 8 and pushes
- * everything after it along, so the same name means a different id on each
- * family. Never reuse one table's ids for the other.
+ * iAquaLink Color Lights effects. The ids match WaterColors above through 14,
+ * with Ruby Red added at 15; iaqualink-py's `ICL_EFFECTS` puts it at 8 and has
+ * everything after it one too high. Kept as its own table because three of the
+ * names differ and Ruby Red is ICL-only.
+ *
+ * Source: an owner sent every id from 1 to 16 to an RS-6, which reported back
+ * the same id each time.
+ * https://github.com/dean1d/homebridge-iaqualink-matter/issues/4#issuecomment-8018957258
  */
 export const ICL_EFFECTS: Record<string, number> = {
 	Off: 0,
@@ -165,14 +169,14 @@ export const ICL_EFFECTS: Record<string, number> = {
 	"Spring Green": 5,
 	"Emerald Green": 6,
 	"Emerald Rose": 7,
-	"Ruby Red": 8,
-	Magenta: 9,
-	Violet: 10,
-	"Slow Color Splash": 11,
-	"Fast Color Splash": 12,
-	"America The Beautiful": 13,
-	"Fat Tuesday": 14,
-	"Disco Tech": 15,
+	Magenta: 8,
+	Violet: 9,
+	"Slow Color Splash": 10,
+	"Fast Color Splash": 11,
+	"America The Beautiful": 12,
+	"Fat Tuesday": 13,
+	"Disco Tech": 14,
+	"Ruby Red": 15,
 };
 
 /** Set through the RGBW command rather than by id, so it is not in the list. */
